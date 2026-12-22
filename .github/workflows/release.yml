@@ -15,14 +15,22 @@
 # keeps every tag unique, so same-day re-runs don't collide with an existing
 # immutable release. Consumers track `latest`, not a pinned tag, so the exact
 # version string is cosmetic.
+#
+# Every packaged input (styles/, .vale.ini) and this workflow trigger a release.
+# Releases run one at a time in push order; a running release is never
+# cancelled, since that could leave a latest release without Metio.zip.
 name: release
 on:
   push:
     branches: [main]
     paths:
       - styles/**
+      - .vale.ini
       - .github/workflows/release.yml
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 permissions:
   contents: write
   id-token: write
