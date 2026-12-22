@@ -70,6 +70,8 @@ top-level `Metio/` directory holding `.vale.ini` + `styles/` — zips it to
 time suffix keeps each tag unique, so same-day re-runs don't collide with an
 immutable release). Consumers track `releases/latest/download/Metio.zip`, so the
 exact version string is cosmetic.
+A push to `main` that changes `styles/`, `.vale.ini` or the release workflow cuts a
+release, and releases run one at a time in push order.
 
 Lint this repo's own docs against the local styles, no download needed:
 
