@@ -7,9 +7,8 @@ extends: existence
 message: "'%s' is outdated — use the current name: 'stageset-controller' / 'jaas-controller' (no 'flux-' prefix), and 'Flux' (not 'Flux CD')."
 level: error
 ignorecase: false
-nonword: true
 tokens:
-  - 'flux-stageset-controller'
-  - 'flux-jaas-controller'
-  - 'Flux ?CD'
-  - 'FluxCd'
+  - 'flux-stageset-controllers?'
+  - 'flux-jaas-controllers?'
+  - 'Flux ?CDs?'
+  - 'FluxCds?'

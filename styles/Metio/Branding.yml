@@ -7,7 +7,6 @@ extends: existence
 message: "Don't brand the metio projects collectively — '%s' reads as a product. They are independent projects; use neutral framing (e.g. 'related projects', 'integration with X')."
 level: error
 ignorecase: true
-nonword: true
 tokens:
-  - 'metio (stack|tools|tool ?set|toolchain|suite|platform|ecosystem|family)'
-  - 'the metio (way|answer|approach)'
+  - 'metio (stacks?|tools|tool ?sets?|toolchains?|suites?|platforms?|ecosystems?|family|families)'
+  - 'the metio (ways?|answers?|approach(es)?)'
