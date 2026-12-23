@@ -25,9 +25,22 @@ jobs:
           packages: yq
       - name: Check the release triggers and concurrency
         run: bash test/release-workflow.sh
+  vale-rules:
+    name: Vale rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: metio/ci/breto@07236db4ab0856cd25373ba97f526103b3a777ba # 2026.12.18203606
+        with:
+          packages: vale
+      - name: Check the Metio rules against fixtures
+        run: bash test/vale-rules.sh
   verify:
     name: Verify
-    needs: [lint, release-workflow]
+    needs: [lint, release-workflow, vale-rules]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -7,7 +7,6 @@ extends: substitution
 message: "Prefer the inclusive '%s' over '%s'."
 level: warning
 ignorecase: true
-nonword: true
 swap:
   'he or she': 'they'
   's/he': 'they'
@@ -21,7 +20,7 @@ swap:
   'chairman': 'chair'
   'policeman': 'police officer'
   'middleman': 'intermediary'
-  'whitelist': 'allowlist'
-  'blacklist': 'denylist'
-  'master/slave': 'primary/replica'
+  'whitelist(s|ed|ing)?': 'allowlist$1'
+  'blacklist(s|ed|ing)?': 'denylist$1'
+  'master/slave(s)?': 'primary/replica$1'
   'grandfathered': 'legacy / exempt'
