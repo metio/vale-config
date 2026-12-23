@@ -79,6 +79,12 @@ Lint this repo's own docs against the local styles, no download needed:
 vale --config=.vale.ini README.md
 ```
 
+Check the Metio rules against their regression fixtures (vale on the PATH):
+
+```shell
+bash test/vale-rules.sh
+```
+
 ## License
 
 [0BSD](LICENSES/0BSD.txt).
