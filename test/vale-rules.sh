@@ -2,12 +2,12 @@
 # SPDX-FileCopyrightText: The vale-config Authors
 # SPDX-License-Identifier: 0BSD
 
-# Regression test of the Metio rules: each case lints a heredoc fixture with the
-# repository's own .vale.ini and compares vale's line output and exit code
-# exactly, so it asserts which check fired, on what text and where, and that no
-# other rule fired. Fixtures live in a scratch directory, never under styles/,
-# so they neither ship nor reach the repository's own linters. Runs under bash
-# 3.2 and needs vale on the PATH.
+# Regression test of the Metio rules and vocabulary: each case lints a fixture
+# with the repository's own .vale.ini and compares vale's line output and exit
+# code exactly, so it asserts which check fired, on what text and where, and
+# that no other rule fired. Fixtures live in a scratch directory, never under
+# styles/, so they neither ship nor reach the repository's own linters. Runs
+# under bash 3.2 and needs vale on the PATH.
 set -u
 
 repo=$(cd "$(dirname "$0")/.." && pwd)
@@ -131,6 +131,34 @@ We whitelisted one host, and the whitelists grow.
 They kept blacklisting it, so it stayed blacklisted.
 
 Add a whitelist and a blacklist.
+MD
+
+# The repository's own README passes its own rules.
+check readme 0 "" <"${repo}/README.md"
+
+# Renovate's own names are lower case and must not trip Vale.Terms.
+check renovate-names 0 "" <<'MD'
+# Renovate
+
+Renovate reads `renovate.json5` or renovate.json5 and renovate.json in a repo.
+
+Shared presets live in [metio/renovate-config](https://github.com/metio/renovate-config).
+MD
+
+# Hedging matches the straight and the typographic apostrophe, and none.
+check hedging-apostrophe 0 "hedging-apostrophe.md:3:1:Metio.Hedging:'It’s worth noting that' is filler — cut it or state the fact directly.
+hedging-apostrophe.md:5:1:Metio.Hedging:'It's worth noting that' is filler — cut it or state the fact directly.
+hedging-apostrophe.md:7:1:Metio.Hedging:'Its worth noting' is filler — cut it or state the fact directly.
+hedging-apostrophe.md:9:14:Metio.Hedging:'it’s worth noting' is filler — cut it or state the fact directly." <<'MD'
+# Hedging
+
+It’s worth noting that the build is fast.
+
+It's worth noting that the build is fast.
+
+Its worth noting the build.
+
+The build is it’s worth noting fast.
 MD
 
 exit "$failed"
