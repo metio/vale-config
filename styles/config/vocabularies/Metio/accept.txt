@@ -9,7 +9,6 @@ Konfiguration
 ApplySet
 IRSA
 Fulcio
-Renovate
 Prometheus
 Alertmanager
 ServiceMonitor
